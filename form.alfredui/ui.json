@@ -1,0 +1,52 @@
+{
+  "variablesconfig": {
+    "form": { "src": "args[0]" },
+    "token": { "src": "variable", "scriptenv": true },
+    "source": { "src": "variable", "scriptenv": true }
+  },
+  "window": {
+    "title": "Lunatask",
+    "padding": 16,
+    "movablebybackground": true,
+    "root": {
+      "id": "root",
+      "type": "view",
+      "layout": "inline",
+      "direction": "vertical",
+      "spacing": 12,
+      "events": [
+        {
+          "triggers": "preload",
+          "action": { "type": "script", "src": "../lunatask.py", "args": ["form-show", "{var:form}"] }
+        }
+      ],
+      "components": [
+        { "id": "title", "type": "label", "text": "", "font": { "size": "large", "weight": "bold" } },
+        { "id": "fields", "type": "view", "layout": "form", "spacing": 8, "components": [] },
+        {
+          "type": "view",
+          "layout": "border",
+          "spacing": 12,
+          "components": [
+            {
+              "id": "message",
+              "type": "label",
+              "text": "",
+              "colour": "systemRedColor",
+              "linebreak": "wordwrap",
+              "constraints": { "region": "centre" }
+            },
+            {
+              "id": "save",
+              "type": "button",
+              "text": "Save",
+              "shortcut": "⌘↩",
+              "tooltip": "Save ⌘↩",
+              "constraints": { "region": "right" }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
